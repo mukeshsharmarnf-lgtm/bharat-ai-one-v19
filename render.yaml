@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: bharat-ai-one-v19
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    initialDeployHook: >-
+      python -c "from pathlib import Path; import shutil; src=Path('data'); dst=Path('/var/data'); dst.mkdir(parents=True, exist_ok=True); [shutil.copy2(src/name, dst/name) for name in ('bharat_ai_memory.json','bharat_ai_v19_knowledge.json') if (src/name).exists() and not (dst/name).exists()]"
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: OPENROUTER_API_KEY_V13
+        sync: false
+      - key: OPENROUTER_URL_V13
+        value: https://openrouter.ai/api/v1/chat/completions
+      - key: OPENROUTER_MODEL_V13
+        value: openrouter/free
+    disk:
+      name: bharat-ai-one-v19-data
+      mountPath: /var/data
+      sizeGB: 1

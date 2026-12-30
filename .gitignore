@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+
+# Private runtime data must never be committed
+data/*.json
+!data/bharat_ai_v19_knowledge.json
